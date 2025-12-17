@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест совместимости</title>
+</head>
+<body>
+    <h1>Тест совместимости имён</h1>
+    <p>Нажмите кнопку ниже, чтобы начать тест</p>
+    
+    <script>
+        // Получаем первое имя
+        const firstName = prompt("Введите первое имя:");
+        
+        // Получаем второе имя
+        const secondName = prompt("Введите второе имя:");
+        
+        // Функция для вычисления процента совместимости
+        function calculateCompatibility(name1, name2) {
+            // Приводим имена к нижнему регистру для единообразия
+            const name1Lower = name1.toLowerCase();
+            const name2Lower = name2.toLowerCase();
+            
+            let totalScore = 0;
+            const maxScore = 100;
+            
+            // Базовый расчет на основе длин имен
+            const lengthScore = 50 - Math.abs(name1.length - name2.length) * 5;
+            totalScore += Math.max(0, Math.min(100, lengthScore));
+            
+            // Расчет на основе общих букв
+            const commonLetters = new Set();
+            for (let char of name1Lower) {
+                if (name2Lower.includes(char) && char !== ' ') {
+                    commonLetters.add(char);
+                }
+            }
+            
+            const letterScore = commonLetters.size * 10;
+            totalScore += letterScore;
+            
+            // Добавляем случайный фактор для реалистичности
+            const randomFactor = Math.random() * 20 - 10; // от -10 до +10
+            
+            // Итоговый результат
+            let result = totalScore + randomFactor;
+            
+            // Ограничиваем результат от 0 до 100
+            result = Math.max(0, Math.min(100, result));
+            
+            // Округляем до целого числа
+            return Math.round(result);
+        }
+        
+        // Вычисляем результат
+        const result = calculateCompatibility(firstName, secondName);
+        
+        // Выводим результат
+        alert(`${firstName} подходит к ${secondName} на ${result} процентов!`);
+    </script>
+</body>
+</html>

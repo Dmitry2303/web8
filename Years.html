@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Определение високосного года</title>
+</head>
+<body>
+    <h1>Определение високосного года</h1>
+    <script>
+        // Получаем год от пользователя
+        const yearInput = prompt("Введите год для проверки:");
+        const year = parseInt(yearInput);
+        
+        // Проверяем корректность введенных данных
+        if (isNaN(year) || year <= 0) {
+            alert("Ошибка! Пожалуйста, введите корректный год (положительное целое число).");
+        } else {
+            // Определяем, является ли год високосным
+            let isLeapYear = false;
+            
+            // Проверяем условия для високосного года:
+            // 1. Год делится на 4
+            // 2. Но если год делится на 100, то он должен делиться на 400
+            if (year % 4 === 0) {
+                if (year % 100 === 0) {
+                    if (year % 400 === 0) {
+                        isLeapYear = true;
+                    } else {
+                        isLeapYear = false;
+                    }
+                } else {
+                    isLeapYear = true;
+                }
+            } else {
+                isLeapYear = false;
+            }
+            
+            // Формируем результат
+            const result = isLeapYear ? "Високосный год" : "Не является високосным";
+            
+            // Выводим результат
+            alert(`${year} год: ${result}`);
+        }
+    </script>
+</body>
+</html>
